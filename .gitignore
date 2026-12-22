@@ -1,8 +1,12 @@
-.venv/
-venv/
-__pycache__/
 .env
 .env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
 uploads/
-data/
-.pytest_cache/
+shortlisted/
+jobs/
+logs/
+*.log
