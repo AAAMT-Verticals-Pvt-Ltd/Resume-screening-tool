@@ -1,0 +1,5 @@
+Fatima Sheikh | Machine Learning Engineer | fatima.s@email.com
+Experience: 3.5 years
+- Fractal Analytics: NLP models with TensorFlow, scikit-learn pipelines, pandas/NumPy feature engineering, SQL.
+Skills: Python, TensorFlow, scikit-learn, pandas, NumPy, SQL, Matplotlib, Statistics
+Education: M.Tech Computer Science, IIT Bombay

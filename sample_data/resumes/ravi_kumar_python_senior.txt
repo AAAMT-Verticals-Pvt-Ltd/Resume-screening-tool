@@ -1,0 +1,6 @@
+Ravi Kumar | Senior Backend Engineer | ravi.k@email.com | +91 98765 43210
+Experience: 5 years
+- Infosys (2021-Present): Built REST APIs with FastAPI and Django serving 2M users. PostgreSQL schema design, Docker deployments, pytest test suites.
+- TCS (2019-2021): Python developer, Flask microservices, MySQL.
+Skills: Python, FastAPI, Django, PostgreSQL, Docker, REST APIs, Git, pytest, Redis
+Education: B.Tech Computer Science, NIT Trichy

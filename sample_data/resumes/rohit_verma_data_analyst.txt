@@ -1,0 +1,5 @@
+Rohit Verma | Data Analyst | rohit.v@email.com
+Experience: 2 years
+- Deloitte: Excel and Power BI reporting, SQL queries, basic Python with pandas.
+Skills: SQL, Excel, Power BI, Python, pandas
+Education: B.Com, Mumbai University

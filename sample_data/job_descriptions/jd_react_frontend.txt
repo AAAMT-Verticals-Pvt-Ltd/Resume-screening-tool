@@ -1,0 +1,9 @@
+Job Title: Frontend Developer (React)
+Location: Pune
+Requirements:
+- 2+ years building web apps with React
+- Strong JavaScript and TypeScript
+- HTML5, CSS3, Tailwind CSS or similar
+- Experience consuming REST APIs
+- Familiarity with Git and Jest testing
+Qualification: Bachelor's degree in Computer Science, IT or equivalent experience.

@@ -1,0 +1,9 @@
+Job Title: Python Backend Developer
+Location: Bengaluru (Hybrid)
+Requirements:
+- 3+ years of professional Python development
+- Experience with FastAPI or Django
+- Strong SQL skills, PostgreSQL preferred
+- Docker and REST API design
+- Git and unit testing (pytest)
+Qualification: Bachelor's degree in Computer Science or related field.

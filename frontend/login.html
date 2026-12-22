@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login · SASCOS ATS Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-page">
+  <form class="card login-card" id="login-form">
+    <div class="brand login-brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1>SASCOS ATS Tool</h1>
+        <p class="muted">Sign in to continue</p>
+      </div>
+    </div>
+    <label class="label" for="username">Username</label>
+    <input class="input" id="username" autocomplete="username" required autofocus />
+    <label class="label" for="password">Password</label>
+    <input class="input" id="password" type="password" autocomplete="current-password" required />
+    <div class="form-error hidden" id="login-error"></div>
+    <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+    <p class="muted small">Don't have an account? Ask your admin to create one.</p>
+  </form>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const errorBox = document.getElementById("login-error");
+    const button = document.getElementById("login-btn");
+
+    fetch("/auth/me").then((res) => { if (res.ok) location.replace("/ui/"); });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+      button.disabled = true;
+      button.textContent = "Signing in…";
+      try {
+        const res = await fetch("/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("username").value.trim(),
+            password: document.getElementById("password").value,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || "Login failed");
+        location.replace("/ui/");
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove("hidden");
+        button.disabled = false;
+        button.textContent = "Sign in";
+      }
+    });
+  </script>
+</body>
+</html>

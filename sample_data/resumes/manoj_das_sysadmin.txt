@@ -1,0 +1,5 @@
+Manoj Das | System Administrator | manoj.d@email.com
+Experience: 6 years
+- Linux server administration, Bash scripting, VMware, basic Docker usage, on-prem networking.
+Skills: Linux, Bash, VMware, Docker, Networking, Nagios
+Education: Diploma in Computer Engineering

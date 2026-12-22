@@ -1,0 +1,10 @@
+Job Title: DevOps Engineer
+Location: Remote (India)
+Requirements:
+- 3+ years in DevOps or cloud engineering
+- AWS (EC2, S3, IAM, EKS)
+- Docker and Kubernetes
+- CI/CD with Jenkins or GitHub Actions
+- Infrastructure as Code with Terraform
+- Linux and Bash scripting
+Qualification: Bachelor's degree in Engineering. AWS certification preferred.

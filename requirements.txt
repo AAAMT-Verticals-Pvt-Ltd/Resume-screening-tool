@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn
+python-multipart
+langchain
+langchain-openai
+langchain-openrouter
+python-dotenv
+pypdf
+python-docx
+openpyxl

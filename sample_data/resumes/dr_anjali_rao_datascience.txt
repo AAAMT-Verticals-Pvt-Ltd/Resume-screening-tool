@@ -1,0 +1,6 @@
+Dr. Anjali Rao | Lead Data Scientist | anjali.r@email.com
+Experience: 6 years
+- Amazon (2020-Present): Built demand forecasting models with PyTorch and scikit-learn. SQL on Redshift. Tableau dashboards for leadership.
+- Mu Sigma (2018-2020): Statistical modelling, A/B testing, Python (pandas, NumPy).
+Skills: Python, pandas, NumPy, scikit-learn, PyTorch, TensorFlow, SQL, Statistics, Tableau, Matplotlib
+Education: M.Sc Statistics, ISI Kolkata; PhD Machine Learning, IISc

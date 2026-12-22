@@ -1,0 +1,9 @@
+Job Title: Data Scientist
+Location: Hyderabad
+Requirements:
+- 3+ years in data science or machine learning
+- Python with pandas, NumPy, scikit-learn
+- Experience with deep learning (TensorFlow or PyTorch)
+- Strong statistics and SQL
+- Data visualization (Matplotlib, Power BI or Tableau)
+Qualification: Master's degree in Statistics, Mathematics, Computer Science or related field.

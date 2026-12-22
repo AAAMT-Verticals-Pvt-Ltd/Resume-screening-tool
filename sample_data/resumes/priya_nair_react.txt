@@ -1,0 +1,6 @@
+Priya Nair | Frontend Engineer | priya.n@email.com
+Experience: 3 years
+- Flipkart (2022-Present): React + TypeScript dashboards, Tailwind CSS, REST API integration, Jest and React Testing Library.
+- Freelance (2021-2022): Responsive websites in HTML5, CSS3, JavaScript.
+Skills: React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Redux, Jest, Git
+Education: B.Tech Information Technology, Anna University

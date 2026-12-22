@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASCOS ATS Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-pending">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1>SASCOS ATS Tool</h1>
+        <p>Match resumes against job descriptions with AI</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="health" id="health"><span class="dot"></span><span id="health-text">Checking API…</span></div>
+      <div class="user-menu">
+        <span class="user-name" id="user-name"></span>
+        <button class="btn ghost" id="change-pw-open">Change password</button>
+        <button class="btn ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab active" data-tab="single">Single Job</button>
+      <button class="tab" data-tab="bulk">Bulk Screening</button>
+      <button class="tab" data-tab="history">History</button>
+      <button class="tab hidden" data-tab="admin" id="admin-tab">Admin</button>
+    </nav>
+
+    <!-- Single -->
+    <section class="panel" id="panel-single">
+      <form id="single-form" class="card form">
+        <div class="grid-2">
+          <div>
+            <div class="label-row">
+              <label class="label">Job Description</label>
+              <div class="mode-toggle" data-target="single-jd">
+                <button type="button" class="mode active" data-mode="file">Upload file</button>
+                <button type="button" class="mode" data-mode="text">Paste text</button>
+              </div>
+            </div>
+            <div class="jd-mode" data-mode-panel="file">
+              <div class="dropzone" data-input="single-jd">
+                <input type="file" id="single-jd" accept=".pdf,.docx,.txt" hidden />
+                <div class="dz-icon">📄</div>
+                <p><strong>Click or drop</strong> one file</p>
+                <small>PDF, DOCX or TXT</small>
+              </div>
+              <ul class="file-list" id="single-jd-list"></ul>
+            </div>
+            <div class="jd-mode hidden" data-mode-panel="text">
+              <textarea id="single-jd-text" class="jd-text" maxlength="20000"
+                placeholder="Paste the job description here (the first line is used as its name, e.g. 'Python Developer')"></textarea>
+            </div>
+          </div>
+          <div>
+            <label class="label">Resumes</label>
+            <div class="dropzone" data-input="single-resumes">
+              <input type="file" id="single-resumes" accept=".pdf,.docx,.txt" multiple hidden />
+              <div class="dz-icon">👥</div>
+              <p><strong>Click or drop</strong> multiple files</p>
+              <small>PDF, DOCX or TXT</small>
+            </div>
+            <ul class="file-list" id="single-resumes-list"></ul>
+          </div>
+        </div>
+        <div class="threshold">
+          <label class="label" for="single-threshold">Shortlist threshold: <span id="single-threshold-val">70</span></label>
+          <input type="range" id="single-threshold" min="0" max="100" value="70" />
+        </div>
+        <div class="must-have">
+          <label class="label" for="single-must-have">Must-have skills <span class="muted">(optional)</span></label>
+          <input type="text" id="single-must-have" maxlength="600" placeholder="e.g. Python, AWS, SQL" />
+          <small class="muted">Separate with commas. A resume missing any of these is never shortlisted, whatever its score.</small>
+        </div>
+        <button type="submit" class="btn primary" id="single-submit">Screen Resumes</button>
+      </form>
+      <div id="single-results"></div>
+    </section>
+
+    <!-- Bulk -->
+    <section class="panel hidden" id="panel-bulk">
+      <form id="bulk-form" class="card form">
+        <div class="grid-2">
+          <div>
+            <label class="label">Job Descriptions</label>
+            <div class="dropzone" data-input="bulk-jds">
+              <input type="file" id="bulk-jds" accept=".pdf,.docx,.txt" multiple hidden />
+              <div class="dz-icon">📚</div>
+              <p><strong>Click or drop</strong> multiple files</p>
+              <small>PDF, DOCX or TXT</small>
+            </div>
+            <ul class="file-list" id="bulk-jds-list"></ul>
+            <details class="paste-jd">
+              <summary>Or paste a job description as text</summary>
+              <textarea id="bulk-jd-text" class="jd-text" maxlength="20000"
+                placeholder="Paste a job description here. It is screened along with any uploaded files."></textarea>
+            </details>
+          </div>
+          <div>
+            <label class="label">Resumes</label>
+            <div class="dropzone" data-input="bulk-resumes">
+              <input type="file" id="bulk-resumes" accept=".pdf,.docx,.txt" multiple hidden />
+              <div class="dz-icon">👥</div>
+              <p><strong>Click or drop</strong> multiple files</p>
+              <small>PDF, DOCX or TXT</small>
+            </div>
+            <ul class="file-list" id="bulk-resumes-list"></ul>
+          </div>
+        </div>
+        <div class="threshold">
+          <label class="label" for="bulk-threshold">Shortlist threshold: <span id="bulk-threshold-val">70</span></label>
+          <input type="range" id="bulk-threshold" min="0" max="100" value="70" />
+        </div>
+        <div class="must-have">
+          <label class="label" for="bulk-must-have">Must-have skills <span class="muted">(optional, applies to every job description)</span></label>
+          <input type="text" id="bulk-must-have" maxlength="600" placeholder="e.g. Python, AWS, SQL" />
+          <small class="muted">Separate with commas. A resume missing any of these is never shortlisted, whatever its score.</small>
+        </div>
+        <button type="submit" class="btn primary" id="bulk-submit">Start Bulk Screening</button>
+      </form>
+      <div id="bulk-progress" class="card hidden">
+        <div class="progress-head">
+          <span id="bulk-status-text">Queued</span>
+          <span id="bulk-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="bulk-progress-bar"></div></div>
+        <small id="bulk-counts" class="muted"></small>
+      </div>
+      <div id="bulk-results"></div>
+    </section>
+    <!-- History -->
+    <section class="panel hidden" id="panel-history">
+      <div id="history-list" class="card">
+        <h2 class="card-title">Past screenings</h2>
+        <div id="history-table"></div>
+      </div>
+      <div id="history-detail" class="hidden">
+        <button class="btn secondary back-btn" id="history-back">← Back to history</button>
+        <div id="history-detail-body"></div>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section class="panel hidden" id="panel-admin">
+      <form id="create-user-form" class="card form">
+        <h2 class="card-title">Add a recruiter</h2>
+        <div class="grid-3">
+          <div>
+            <label class="label" for="new-username">Username</label>
+            <input class="input" id="new-username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9._\-]+" title="Letters, numbers, dot, dash or underscore" />
+          </div>
+          <div>
+            <label class="label" for="new-password">Password (min 8 characters)</label>
+            <input class="input" id="new-password" type="text" required minlength="8" />
+          </div>
+          <div class="checkbox-cell">
+            <label><input type="checkbox" id="new-is-admin" /> Make admin</label>
+          </div>
+        </div>
+        <button type="submit" class="btn primary">Create account</button>
+      </form>
+      <div class="card">
+        <h2 class="card-title">Accounts</h2>
+        <table class="users-table">
+          <thead><tr><th>Username</th><th>Role</th><th>Created</th><th></th></tr></thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="change-pw-modal">
+    <form class="card modal-card" id="change-pw-form">
+      <h2 class="card-title">Change password</h2>
+      <label class="label" for="current-pw">Current password</label>
+      <input class="input" id="current-pw" type="password" required autocomplete="current-password" />
+      <label class="label" for="new-pw">New password (min 8 characters)</label>
+      <input class="input" id="new-pw" type="password" required minlength="8" autocomplete="new-password" />
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="change-pw-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Karan Singh | Full Stack Developer | karan.s@email.com
+Experience: 2 years
+- Zoho: React frontends with JavaScript, Node.js/Express backends, MongoDB.
+Skills: React, JavaScript, Node.js, Express, MongoDB, HTML, CSS, Git
+Education: BCA, Delhi University

@@ -1,0 +1,6 @@
+Sneha Patel | Python Developer | sneha.p@email.com
+Experience: 1.5 years
+- Startup XYZ (2023-Present): Django REST Framework APIs, SQLite and PostgreSQL.
+Skills: Python, Django, SQL, Git
+Projects: Blog API with Django, To-do app with Flask
+Education: B.E. Information Technology, Pune University

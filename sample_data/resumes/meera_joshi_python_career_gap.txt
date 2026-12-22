@@ -1,0 +1,10 @@
+Meera Joshi
+Email: meera.joshi@example.com | Phone: +91 91234 56789
+
+Experience:
+- Python Developer, TechNova Pvt Ltd (Jan 2018 - Mar 2021): Built REST APIs with Django and FastAPI, PostgreSQL, unit testing with pytest, Git.
+- Python Developer, CloudSoft (Jan 2023 - Present): FastAPI microservices, Docker deployments, PostgreSQL optimisation.
+
+Skills: Python, Django, FastAPI, PostgreSQL, Docker, REST APIs, Git, pytest
+
+Education: B.Tech in Computer Science, Pune University (2017)

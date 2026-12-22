@@ -1,0 +1,7 @@
+Vikram Joshi | DevOps Engineer | vikram.j@email.com
+Experience: 5 years
+- Razorpay (2021-Present): AWS (EC2, S3, IAM, EKS), Kubernetes clusters, Terraform modules, GitHub Actions CI/CD.
+- HCL (2019-2021): Jenkins pipelines, Docker, Linux administration, Bash scripting.
+Skills: AWS, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Linux, Bash, Prometheus
+Certifications: AWS Certified Solutions Architect - Associate
+Education: B.E. Electronics, BITS Pilani
